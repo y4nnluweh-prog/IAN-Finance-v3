@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf5f1">
+  <meta name="description" content="IAN Finance — kelola keuangan dengan lebih tenang.">
+  <title>IAN Finance — Personal Finance</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="auth-view" class="auth-shell hidden">
+    <section class="auth-card glass">
+      <a class="brand" href="#"><span class="brand-mark">i</span><span>IAN <b>Finance</b></span></a>
+      <div class="eyebrow">YOUR MONEY, YOUR PEACE ✦</div>
+      <h1>Atur uangmu,<br><span class="gradient-text">lebih tenang.</span></h1>
+      <p class="muted">Satu tempat untuk mencatat transaksi, mengatur budget, dan mencapai tujuan tabungan.</p>
+      <div class="auth-tabs"><button class="tab active" data-auth-tab="login">Masuk</button><button class="tab" data-auth-tab="signup">Buat akun</button></div>
+      <form id="auth-form">
+        <label>Email<input id="auth-email" type="email" placeholder="nama@email.com" autocomplete="email" required></label>
+        <label>Password<input id="auth-password" type="password" placeholder="Minimal 8 karakter" minlength="8" autocomplete="current-password" required></label>
+        <button class="btn primary full" type="submit" id="auth-submit">Masuk ke IAN Finance <span>↗</span></button>
+      </form>
+      <button class="btn google full" id="google-login"><span class="google-g">G</span> Lanjutkan dengan Google</button>
+      <p class="tiny muted" id="auth-message">Hubungkan project Supabase untuk mengaktifkan autentikasi.</p>
+    </section>
+    <aside class="auth-art">
+      <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+      <div class="art-card glass"><span class="pill mint">✦ Financial wellness</span><div class="art-balance">Saldo kamu<br><strong>Rp 8.450.000</strong></div><div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Pelan-pelan, yang penting konsisten 🌱</p></div>
+      <div class="floating-note note-a">🌷 Small steps matter</div><div class="floating-note note-b">✧ Save your dreams</div>
+    </aside>
+  </main>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar glass" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">i</span><span>IAN <b>Finance</b></span></a>
+      <div class="workspace"><span class="avatar">I</span><span><b>Keuangan pribadi</b><small>Personal workspace</small></span><span class="chevron">⌄</span></div>
+      <p class="nav-label">MENU UTAMA</p>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Ringkasan</button>
+        <button class="nav-item" data-page="transactions"><span>⇄</span> Transaksi</button>
+        <button class="nav-item" data-page="budgets"><span>◷</span> Budget</button>
+        <button class="nav-item" data-page="goals"><span>♧</span> Target tabungan</button>
+      </nav>
+      <p class="nav-label">PREFERENSI</p>
+      <nav class="nav">
+        <button class="nav-item" data-page="reports"><span>▥</span> Laporan</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Pengaturan</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span>💡</span><b>Atur sedikit demi sedikit</b><small>Kebiasaan kecil membangun keuangan yang sehat.</small></div><button class="profile" id="signout"><span class="avatar">U</span><span><b id="profile-email">Pengguna</b><small>Keluar dari akun</small></span><span class="exit">↗</span></button></div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Buka menu">☰</button>
+        <div><span class="date-label" id="today-label">HARI INI</span><div class="welcome">Halo, <b id="welcome-name">Teman</b> <span>✦</span></div></div>
+        <div class="top-actions"><span class="sync-status" id="sync-status"><i></i> Demo mode</span><button class="icon-btn" id="theme-toggle" aria-label="Ganti tema">☾</button><button class="avatar avatar-top">U</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading"><div><span class="eyebrow">YOUR FINANCIAL SPACE ✧</span><h1>Ringkasan</h1><p class="muted">Ini gambaran kondisi keuanganmu saat ini.</p></div><button class="btn primary" data-open-transaction>＋ Tambah transaksi</button></div>
+        <div class="overview-grid">
+          <article class="balance-card glass"><div class="card-top"><span>Total saldo</span><span class="pill light">✦ Semua akun</span></div><div class="balance-value" id="total-balance">Rp 0</div><div class="balance-foot"><span>Saldo pemasukan − pengeluaran</span><span class="balance-spark">↗</span></div><div class="balance-decoration">✳</div></article>
+          <article class="stat-card glass"><div class="stat-icon income">↙</div><span class="muted">Total pemasukan</span><strong id="total-income">Rp 0</strong><small class="positive">Bulan ini</small></article>
+          <article class="stat-card glass"><div class="stat-icon expense">↗</div><span class="muted">Total pengeluaran</span><strong id="total-expense">Rp 0</strong><small class="negative">Bulan ini</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel glass"><div class="panel-heading"><div><h2>Arus keuangan</h2><p class="muted">Ringkasan aktivitas bulan ini</p></div><span class="pill lavender">7 hari terakhir</span></div><div class="chart" id="cashflow-chart"><div class="chart-empty">Data grafik akan muncul setelah transaksi dicatat.</div></div><div class="chart-legend"><span><i class="dot mint-dot"></i>Pemasukan</span><span><i class="dot pink-dot"></i>Pengeluaran</span></div></article>
+          <article class="panel glass"><div class="panel-heading"><div><h2>Budget kamu</h2><p class="muted">Pantau batas pengeluaran</p></div><button class="text-btn" data-go="budgets">Lihat semua ↗</button></div><div id="dashboard-budgets" class="mini-list"><div class="empty-state">Belum ada budget. Yuk, buat budget pertamamu!</div></div></article>
+        </div>
+        <article class="panel glass recent-panel"><div class="panel-heading"><div><h2>Transaksi terbaru</h2><p class="muted">Aktivitas keuangan terakhirmu</p></div><button class="text-btn" data-go="transactions">Lihat semua ↗</button></div><div id="recent-transactions"><div class="empty-state">Belum ada transaksi yang dicatat.</div></div></article>
+      </section>
+
+      <section class="page" id="page-transactions"><div class="page-heading"><div><span class="eyebrow">KEEP TRACK ✧</span><h1>Transaksi</h1><p class="muted">Semua pemasukan dan pengeluaranmu.</p></div><button class="btn primary" data-open-transaction>＋ Tambah transaksi</button></div><div class="panel glass"><div class="toolbar"><div class="filter-tabs"><button class="filter active" data-filter="all">Semua</button><button class="filter" data-filter="income">Pemasukan</button><button class="filter" data-filter="expense">Pengeluaran</button></div><input id="transaction-search" class="search" placeholder="Cari transaksi..."></div><div id="all-transactions"><div class="empty-state">Belum ada transaksi.</div></div></div></section>
+
+      <section class="page" id="page-budgets"><div class="page-heading"><div><span class="eyebrow">SPEND WITH INTENTION ✧</span><h1>Budget</h1><p class="muted">Beri batas yang nyaman untuk setiap kategori.</p></div><button class="btn primary" id="add-budget">＋ Buat budget</button></div><div class="budget-grid" id="budget-list"><div class="panel glass empty-state">Budget yang kamu buat akan muncul di sini.</div></div></section>
+
+      <section class="page" id="page-goals"><div class="page-heading"><div><span class="eyebrow">DREAM IT, SAVE IT ✧</span><h1>Target tabungan</h1><p class="muted">Satu langkah kecil lebih dekat ke tujuanmu.</p></div><button class="btn primary" id="add-goal">＋ Target baru</button></div><div class="goal-grid" id="goal-list"><div class="panel glass empty-state">Belum ada target tabungan.</div></div></section>
+
+      <section class="page" id="page-reports"><div class="page-heading"><div><span class="eyebrow">SEE YOUR PROGRESS ✧</span><h1>Laporan</h1><p class="muted">Ringkasan pemasukan dan pengeluaran.</p></div></div><div class="overview-grid"><article class="stat-card glass"><span class="muted">Pemasukan keseluruhan</span><strong id="report-income">Rp 0</strong></article><article class="stat-card glass"><span class="muted">Pengeluaran keseluruhan</span><strong id="report-expense">Rp 0</strong></article><article class="stat-card glass"><span class="muted">Jumlah transaksi</span><strong id="report-count">0</strong></article></div><div class="panel glass"><h2>Catatan laporan</h2><p class="muted">Laporan akan berkembang berdasarkan data transaksi yang kamu masukkan. Ekspor PDF/CSV akan ditambahkan pada tahap berikutnya.</p></div></section>
+
+      <section class="page" id="page-settings"><div class="page-heading"><div><span class="eyebrow">MAKE IT YOURS ✧</span><h1>Pengaturan</h1><p class="muted">Atur pengalaman IAN Finance.</p></div></div><div class="panel glass settings-list"><div><span><b>Tampilan</b><small>Sesuaikan tema aplikasi</small></span><button class="btn secondary" id="settings-theme">Ganti tema</button></div><div><span><b>Akun</b><small id="settings-account">Belum terhubung</small></span><button class="btn secondary" id="settings-signout">Keluar</button></div><div><span><b>Penyimpanan</b><small>Mode demo menyimpan data di browser. Supabase perlu dikonfigurasi.</small></span><span class="pill peach">Perlu konfigurasi</span></div><div><span><b>Tentang IAN Finance</b><small>Personal Finance Management Application</small></span><span class="pill mint">v0.1.0</span></div></div></section>
+      <footer class="footer">Made with care <span>♡</span> by IAN Finance <small>Manage gently. Grow steadily.</small></footer>
+    </section>
+  </div>
+
+  <dialog id="transaction-dialog" class="modal glass"><form id="transaction-form" method="dialog"><div class="modal-head"><div><span class="eyebrow">NEW ACTIVITY ✧</span><h2>Tambah transaksi</h2></div><button type="button" class="icon-btn" data-close-dialog>×</button></div><div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>↗ Pengeluaran</span></label><label><input type="radio" name="type" value="income"><span>↙ Pemasukan</span></label></div><label>Nama transaksi<input name="title" required placeholder="Contoh: Makan siang"></label><div class="form-row"><label>Jumlah (Rp)<input name="amount" type="number" min="1" required placeholder="50000"></label><label>Kategori<select name="category"><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Tagihan</option><option>Hiburan</option><option>Kesehatan</option><option>Gaji</option><option>Lainnya</option></select></label></div><label>Tanggal<input name="date" type="date" required></label><label>Catatan (opsional)<textarea name="note" rows="2" placeholder="Tambahkan catatan..."></textarea></label><button class="btn primary full" type="submit">Simpan transaksi ✦</button></form></dialog>
+
+  <dialog id="simple-dialog" class="modal glass"><form id="simple-form" method="dialog"><div class="modal-head"><div><span class="eyebrow" id="simple-eyebrow">NEW ITEM ✧</span><h2 id="simple-title">Tambah item</h2></div><button type="button" class="icon-btn" data-close-dialog>×</button></div><div id="simple-fields"></div><button class="btn primary full" type="submit">Simpan ✦</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

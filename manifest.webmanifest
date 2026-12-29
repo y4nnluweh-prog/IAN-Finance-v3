@@ -1,0 +1,11 @@
+{
+  "name": "IAN Finance",
+  "short_name": "IAN Finance",
+  "description": "Personal Finance Management Application",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf5f2",
+  "theme_color": "#eaf5f1",
+  "icons": [{"src":"./assets/logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
